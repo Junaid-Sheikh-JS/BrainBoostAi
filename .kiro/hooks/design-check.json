@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Design Consistency Check on Save",
+      "trigger": "PostFileSave",
+      "matcher": "client/src/.*\\\\.jsx$",
+      "action": {
+        "type": "agent",
+        "prompt": "A React component file was just saved. Quickly check: (1) Does it use only Tailwind classes — no inline styles? (2) Do buttons match the primary or secondary style in design.md? (3) Are card backgrounds using white or purple-tinted surfaces (not plain gray)? (4) Do interactive elements have hover and transition states? If any check fails, output a one-line warning. If all pass, stay silent."
+      }
+    }
+  ]
+}

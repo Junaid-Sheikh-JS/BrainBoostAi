@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Block API Keys in Frontend Files",
+      "trigger": "PostFileSave",
+      "matcher": "client/.*",
+      "action": {
+        "type": "command",
+        "command": "$content = $input | ConvertFrom-Json; $filePath = $content.file_path; if ($filePath -and (Test-Path $filePath)) { $text = Get-Content $filePath -Raw; if ($text -match 'GEMINI_API_KEY|AIza[0-9A-Za-z\\\\-_]{35}') { Write-Error 'SECURITY: API key or secret detected in a frontend file. Remove it immediately — secrets must only live in server/.env'; exit 2 } }"
+      }
+    }
+  ]
+}

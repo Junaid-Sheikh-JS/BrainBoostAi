@@ -1,0 +1,13 @@
+{
+  "name": "brainboost-ai",
+  "version": "1.0.0",
+  "description": "AI-powered personalized learning platform",
+  "scripts": {
+    "dev": "concurrently --names \"CLIENT,SERVER\" --prefix-colors \"cyan,magenta\" \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "8.2.2"
+  }
+}

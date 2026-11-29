@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log Task Completion to PROGRESS.md",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task was just completed. Open PROGRESS.md and mark the corresponding task's checkbox as done (change `⬜ Not started` to `✅ Done` and check all its sub-items). If the task name does not match exactly, find the closest match by number or description. Do not change anything else in the file."
+      }
+    }
+  ]
+}
